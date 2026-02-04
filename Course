@@ -1,0 +1,97 @@
+for item in item1 item2 item3; do
+    echo "Processing $item"
+done
+
+for ((i=0; i<10; i++)); do
+    echo "Counter: $i"
+done
+
+counter=1
+while [ $counter -le 5 ]; do
+    echo "Iteration $counter"
+    ((counter++)) # Increment the counter
+done
+
+while read -r line; do
+    echo "Line content: $line"
+done < input.txt
+
+counter=1
+until [ $counter -gt 5 ]; do
+    echo "Count: $counter"
+    ((counter++))
+done
+
+for i in {1..10}; do
+    if [ $i -eq 5 ]; then
+        continue # Skip the number 5
+    fi
+    echo "Number: $i"
+done
+
+# tools.sh
+log_info() {
+    echo "[$(date +'%T')] INFO: $1"
+}
+
+source ./tools.sh
+log_info "Script started!"
+
+#!/bin/bash
+
+# Usage: ./check_up.sh domains.txt
+while read -r domain; do
+    # -s: Silent
+    # -o /dev/null: Don't save the body
+    # -I: Only fetch headers
+    # -w: Write out a specific format (the HTTP status code)
+    status=$(curl -s -o /dev/null -I -w "%{http_code}" "$domain" --timeout 5)
+    
+    echo "[+] $domain -> $status"
+done < "$1"
+
+#!/bin/bash
+
+WORDLIST_DIR="/usr/share/wordlists/dirb"
+TARGET_FILE="$WORDLIST_DIR/common.txt"
+
+if [ ! -f "$TARGET_FILE" ]; then
+    echo "[!] Wordlist missing. Downloading..."
+    # Create the directory if it doesn't exist
+    sudo mkdir -p "$WORDLIST_DIR"
+    # -O: Save as specific filename
+    # -q: Quiet mode
+    sudo wget -q -O "$TARGET_FILE" "https://raw.githubusercontent.com/v0re/dirb/master/wordlists/common.txt"
+    echo "[+] Wordlist saved to $TARGET_FILE"
+else
+    echo "[+] Wordlist already exists."
+fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
